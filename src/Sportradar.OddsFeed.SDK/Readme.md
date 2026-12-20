@@ -26,4 +26,4 @@ The SDK uses the following 3rd party libraries:
 - OpenTelemetry.Exporter.OpenTelemetryProtocol 1.19.1
 - Polly 8.8.0
 - System.IdentityModel.Tokens.Jwt 8.23.0
-- ZiggyCreatures.FusionCache 2.9.0
+- ZiggyCreatures.FusionCache.Locking.AsyncKeyed 2.10.0
