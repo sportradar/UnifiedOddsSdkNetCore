@@ -9,6 +9,7 @@ using Sportradar.OddsFeed.SDK.Api.Config;
 using Sportradar.OddsFeed.SDK.Api.Internal.Authentication;
 using Sportradar.OddsFeed.SDK.Api.Internal.Config;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 
 namespace Sportradar.OddsFeed.SDK.Tests.Common.Builders.Authentication;
 
@@ -124,7 +125,7 @@ internal sealed class TokenCacheBuilder
 
     private static IFusionCacheProvider CreateFusionCacheProvider()
     {
-        var fusionCache = new FusionCache(new FusionCacheOptions());
+        var fusionCache = new FusionCache(new FusionCacheOptions(), memoryLocker: new AsyncKeyedMemoryLocker());
         var provider = new Mock<IFusionCacheProvider>();
         provider.Setup(x => x.GetCache(It.IsAny<string>())).Returns(fusionCache);
         return provider.Object;

@@ -20,6 +20,7 @@ using WireMock.Server;
 using Xunit;
 using Xunit.Abstractions;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 
 namespace Sportradar.OddsFeed.SDK.Tests.Api.Caching;
 
@@ -237,7 +238,7 @@ public class AuthenticationTokenCacheTest : IAsyncLifetime
     {
         var fusionCacheProviderMock = new Mock<IFusionCacheProvider>();
         fusionCacheProviderMock.Setup(cacheProvider => cacheProvider.GetCache(It.IsAny<string>()))
-                               .Returns(new FusionCache(new FusionCacheOptions()));
+                               .Returns(new FusionCache(new FusionCacheOptions(), memoryLocker: new AsyncKeyedMemoryLocker()));
         return fusionCacheProviderMock;
     }
 }

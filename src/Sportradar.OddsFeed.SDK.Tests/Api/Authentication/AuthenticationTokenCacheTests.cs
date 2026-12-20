@@ -31,6 +31,7 @@ using xRetry;
 using Xunit;
 using Xunit.Abstractions;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 using static Sportradar.OddsFeed.SDK.Tests.Common.Helpers.CommonIAmRequestBodyHelper;
 using FakeTimeProvider = Microsoft.Extensions.Time.Testing.FakeTimeProvider;
 
@@ -1024,7 +1025,7 @@ public class AuthenticationTokenCacheTests : IAsyncLifetime
     private static IFusionCacheProvider GetFusionCacheProvider()
     {
         var fusionCacheMock = new Mock<IFusionCacheProvider>();
-        fusionCacheMock.Setup(f => f.GetCache(It.IsAny<string>())).Returns(new FusionCache(new FusionCacheOptions()));
+        fusionCacheMock.Setup(f => f.GetCache(It.IsAny<string>())).Returns(new FusionCache(new FusionCacheOptions(), memoryLocker: new AsyncKeyedMemoryLocker()));
         return fusionCacheMock.Object;
     }
 

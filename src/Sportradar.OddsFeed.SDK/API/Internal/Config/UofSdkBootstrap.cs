@@ -36,6 +36,7 @@ using Sportradar.OddsFeed.SDK.Entities.Rest.Internal.MarketNames;
 using Sportradar.OddsFeed.SDK.Messages.Feed;
 using Sportradar.OddsFeed.SDK.Messages.Rest;
 using ZiggyCreatures.Caching.Fusion;
+using ZiggyCreatures.Caching.Fusion.Locking.AsyncKeyed;
 
 namespace Sportradar.OddsFeed.SDK.Api.Internal.Config
 {
@@ -173,6 +174,7 @@ namespace Sportradar.OddsFeed.SDK.Api.Internal.Config
 
             services.AddFusionCache(AuthenticationTokenCache.FusionCacheInstanceName)
                     .WithDefaultEntryOptions(cacheEntryOptions)
+                    .WithMemoryLocker(new AsyncKeyedMemoryLocker())
                     .AsKeyedServiceByCacheName();
             services.AddSingleton<IJsonWebTokenFactory, JsonWebTokenFactory>();
             services.AddSingleton<IAuthenticationClient, AuthenticationClient>(serviceProvider =>
